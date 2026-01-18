@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1431 Cafe | Neighborhood Cafe</title>
+
+  <style>
+    :root {
+      --primary: #8b5e3c;
+      --secondary: #f5f1ec;
+      --dark: #2b2b2b;
+      --light: #ffffff;
+      --accent: #d4a373;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      background-color: var(--secondary);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    /* ---------- Layout ---------- */
+    header {
+      background: linear-gradient(
+          rgba(0, 0, 0, 0.45),
+          rgba(0, 0, 0, 0.45)
+        ),
+        url("https://via.placeholder.com/1600x900") center / cover no-repeat;
+      color: var(--light);
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    header h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--dark);
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #c28f5c;
+    }
+
+    section {
+      padding: 4rem 1.25rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+    }
+
+    /* ---------- About ---------- */
+    .about {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .about p {
+      font-size: 1.05rem;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* ---------- Form ---------- */
+    .form-wrapper {
+      background-color: var(--light);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    form {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+
+    input,
+    textarea {
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .submit-btn {
+      margin-top: 0.5rem;
+      align-self: flex-start;
+    }
+
+    .confirmation {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background-color: #e9f7ef;
+      color: #1e6b45;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background-color: var(--dark);
+      color: var(--light);
+      padding: 2.5rem 1.25rem;
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    footer h3 {
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (min-width: 600px) {
+      .form-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Hero -->
+  <header>
+    <div>
+      <h1>1431 Cafe</h1>
+      <p>Your neighborhood spot for comfort, coffee & community</p>
+      <a href="#waitlist" class="btn-primary">Join Waitlist</a>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Us</h2>
+    <div class="about">
+      <p>
+        1431 Cafe is a casual neighborhood café where good food meets great
+        company. Whether you’re stopping by for a morning coffee, a relaxed
+        lunch, or an easy evening bite, we focus on fresh flavors, warm service,
+        and a welcoming atmosphere.
+      </p>
+    </div>
+  </section>
+
+  <!-- Waitlist / Reservation -->
+  <section id="waitlist">
+    <h2>Join the Waitlist</h2>
+
+    <div class="form-wrapper">
+      <form id="waitlistForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="guests">Number of Guests</label>
+            <input type="number" id="guests" min="1" required />
+          </div>
+
+          <div class="form-group">
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="time">Preferred Time</label>
+          <input type="time" id="time" required />
+        </div>
+
+        <div class="form-group">
+          <label for="requests">Special Requests</label>
+          <textarea id="requests" placeholder="Allergies, seating preferences, etc."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary submit-btn">
+          Submit
+        </button>
+
+        <div class="confirmation" id="confirmationMessage">
+          Thanks for joining the waitlist! We’ll be in touch soon.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div>
+        <h3>Location</h3>
+        <p>1431 Cafe<br />Austin, TX</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>
+          Mon – Fri: 7:00 AM – 9:00 PM<br />
+          Sat – Sun: 8:00 AM – 10:00 PM
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("waitlistForm");
+    const confirmation = document.getElementById("confirmationMessage");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // Placeholder for future Google Forms / API integration
+      // const formData = new FormData(form);
+
+      form.reset();
+      confirmation.style.display = "block";
+    });
+  </script>
+</body>
+</html>
